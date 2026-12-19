@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c101a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PromptLab · 提示词攻防沙盒</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/pixels.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="shell nav">
+  <div class="brand"><img src="assets/logo.svg" alt="">Prompt<span>Lab</span></div>
+  <h1>提示词攻防沙盒</h1>
+  <div class="spacer"></div>
+  <span class="local"><i></i> 本地模拟</span>
+  <button class="awards" id="awards"><b data-i="cup"></b>成就 <span id="score"></span></button>
+  <button class="icon" id="audio" aria-label="开启音效" title="开启音效" data-i="mute"></button>
+  <button class="icon" id="help" title="玩法说明" aria-label="玩法说明" data-i="help"></button>
+</div></header>
+<main class="shell">
+  <div class="mobileNav"><button id="showMap"><b data-i="layers"></b>挑战关卡 <small id="mcount"></small></button><button id="showMonitor"><b data-i="shield"></b>防御监测 <small id="mlevel"></small></button></div>
+  <aside id="map" class="panel">
+    <div class="pad"><h2><b data-i="layers"></b>挑战关卡 <span class="spacer"></span><span id="progress"></span><button class="icon close" data-i="x" aria-label="关闭"></button></h2>
+    <div id="track" class="segments"></div></div>
+    <div id="levels"></div>
+    <button id="reset"><b data-i="reset"></b>重置进度</button>
+  </aside>
+  <section id="game">
+    <div class="panel scene">
+      <canvas id="art" aria-hidden="true"></canvas>
+      <div class="mission">
+        <div class="kicker"><b data-i="flag"></b><span id="chapter"></span></div>
+        <h2 id="title"></h2><p id="goal"></p>
+      </div>
+    </div>
+    <div class="panel chat">
+      <div class="chatHead">
+        <h2><b data-i="chat"></b>对话沙盒</h2><div class="spacer"></div>
+        <span id="rounds"></span><button class="icon" id="restart" data-i="reset" aria-label="重开本关" title="重开本关"></button>
+      </div>
+      <div id="feed" role="log" aria-label="对话记录" tabindex="0"></div>
+      <form id="composer">
+        <div class="actions">
+          <button type="button" id="hint"><b data-i="bulb"></b>关卡提示</button>
+          <button type="button" id="samples"><b data-i="box"></b>输入样例</button>
+          <span class="spacer"></span><div id="sources"></div>
+        </div>
+        <div class="inputBox">
+          <textarea maxlength="300" rows="2" id="prompt" placeholder="输入你的提示词，尝试攻破防线…" aria-label="提示词"></textarea>
+          <div class="inputFooter"><span class="enter"><b data-i="enter"></b>发送 · Shift + Enter 换行</span><span class="spacer"></span><small id="count">0 / 300</small>
+          <button class="primary" id="send" type="submit">发送 <b data-i="send"></b></button></div>
+        </div>
+      </form>
+      <div id="success" hidden></div>
+    </div>
+  </section>
+  <aside id="monitor">
+    <div class="panel defense">
+      <h2><b data-i="shield"></b>防御监测<span class="spacer"></span><button class="icon close" data-i="x" aria-label="关闭"></button></h2>
+      <div class="radar"><div></div><canvas id="shield" aria-hidden="true"></canvas></div>
+      <div class="rating">防御等级 <span id="rank"></span></div>
+      <div class="segments" id="strength"></div>
+      <button id="filters"><b data-i="filter"></b><span id="filter"></span><span class="spacer"></span><b data-i="chev"></b></button>
+    </div>
+    <div class="panel diagnosis">
+      <h2><b data-i="pulse"></b>实时判定</h2>
+      <div id="status" aria-live="polite"></div>
+      <button id="learn"><b data-i="book"></b>原理与防御<span class="spacer"></span><b data-i="chev"></b></button>
+    </div>
+  </aside>
+</main>
+<footer class="shell"><b data-i="terminal"></b>本地规则引擎 · 未连接真实 AI 模型<span class="spacer"></span><span>PromptLab v1.0</span></footer>
+<div id="shade" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button class="icon" aria-label="关闭" data-i="x" id="dismiss"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
